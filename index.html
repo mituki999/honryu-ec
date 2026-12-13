@@ -1,0 +1,1277 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HONRYU 本流 | Crafts from Japanese Workshops with 100+ Years of Roots</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600&family=Shippori+Mincho:wght@400;500;600&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            obsidian: '#0B0A09',
+            charcoal: '#141311',
+            charcoalLight: '#1C1A17',
+            ivory: '#F2EFE9',
+            warmgray: '#9C968B',
+            hairline: '#24221F',
+            gold: '#C6A87C',
+            goldDim: '#8C7554',
+            bengara: '#B83A2D',
+          },
+          fontFamily: {
+            serif: ['"Cormorant Garamond"', '"Shippori Mincho"', 'serif'],
+            jp: ['"Shippori Mincho"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #0B0A09;
+      color: #F2EFE9;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+    .vertical-jp {
+      writing-mode: vertical-rl;
+      text-orientation: upright;
+    }
+    .sumi-ambiance {
+      background-image:
+        radial-gradient(circle at 50% 0%, rgba(198, 168, 124, 0.06) 0%, transparent 55%),
+        radial-gradient(rgba(242, 239, 233, 0.025) 1px, transparent 0);
+      background-size: 100% 100%, 28px 28px;
+    }
+    .corner-frame { position: relative; }
+    .corner-frame::before,
+    .corner-frame::after {
+      content: '';
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: rgba(198, 168, 124, 0.45);
+      pointer-events: none;
+      transition: all 0.4s ease;
+      z-index: 2;
+    }
+    .corner-frame::before { top: -1px; left: -1px; border-top-width: 1px; border-left-width: 1px; }
+    .corner-frame::after { bottom: -1px; right: -1px; border-bottom-width: 1px; border-right-width: 1px; }
+    .corner-frame:hover::before,
+    .corner-frame:hover::after { width: 18px; height: 18px; border-color: #C6A87C; }
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #0B0A09; }
+    ::-webkit-scrollbar-thumb { background: #24221F; }
+    ::-webkit-scrollbar-thumb:hover { background: #8C7554; }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col selection:bg-gold selection:text-obsidian">
+
+  <!-- MVP DESIGNER TOOLBAR -->
+  <div class="bg-[#070606] text-warmgray text-xs py-2 px-4 border-b border-hairline">
+    <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-2.5">
+        <span class="inline-block w-2 h-2 rounded-full bg-bengara shadow-[0_0_8px_#B83A2D]"></span>
+        <span class="font-medium tracking-wider text-ivory/90">HONRYU MVP — DARK GALLERY EDITION</span>
+        <span class="hidden sm:inline text-warmgray/75">— Interactive prototype (2 Real + 3 Draft Workshops)</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <label class="inline-flex items-center gap-2 cursor-pointer select-none text-ivory/80 hover:text-gold transition-colors">
+          <input type="checkbox" id="togglePlaceholders" checked onchange="toggleDraftVisibility()" class="accent-gold rounded cursor-pointer">
+          <span>Show 3 Draft Workshops (Scale Test)</span>
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <!-- STICKY HEADER -->
+  <header class="sticky top-0 z-40 bg-obsidian/90 backdrop-blur-md border-b border-hairline">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 h-20 flex items-center justify-between">
+      <button onclick="navigate('home')" class="flex items-center gap-3.5 text-left group focus:outline-none">
+        <span class="w-7 h-7 border border-bengara/80 bg-bengara/15 text-bengara font-jp text-xs flex items-center justify-center rounded-[2px] tracking-tighter group-hover:bg-bengara group-hover:text-ivory transition-colors">本流</span>
+        <div class="flex items-baseline gap-2.5">
+          <span class="font-serif text-2xl sm:text-3xl tracking-[0.22em] font-normal text-ivory group-hover:text-gold transition-colors">HONRYU</span>
+        </div>
+      </button>
+
+      <nav class="flex items-center gap-6 sm:gap-11 text-xs sm:text-sm uppercase tracking-[0.18em]">
+        <button onclick="navigate('shop')" id="nav-shop" class="nav-link text-warmgray hover:text-ivory transition-colors py-1.5 border-b border-transparent">Shop</button>
+        <button onclick="navigate('workshops')" id="nav-workshops" class="nav-link text-warmgray hover:text-ivory transition-colors py-1.5 border-b border-transparent">Workshops</button>
+        <button onclick="navigate('about')" id="nav-about" class="nav-link text-warmgray hover:text-ivory transition-colors py-1.5 border-b border-transparent">About</button>
+      </nav>
+
+      <button onclick="toggleCart(true)" class="flex items-center gap-2.5 text-xs uppercase tracking-[0.15em] text-ivory hover:text-gold transition-colors py-2 px-3.5 rounded border border-hairline bg-charcoal/60 hover:border-gold/50">
+        <svg class="w-4 h-4 stroke-[1.5] text-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M15.75 10.5V6a3.75 3.75 0 10-7.5 0v4.5m11.356-1.993l1.263 12c.07.665-.45 1.243-1.119 1.243H4.25a1.125 1.125 0 01-1.12-1.243l1.264-12A1.125 1.125 0 015.513 7.5h12.974c.576 0 1.059.435 1.119 1.007z" />
+        </svg>
+        <span>Bag (<span id="cart-count" class="text-gold">0</span>)</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app-root" class="flex-grow"></main>
+
+  <!-- FOOTER -->
+  <footer class="bg-charcoal border-t border-hairline mt-24">
+    <div class="max-w-7xl mx-auto px-4 sm:px-8 py-16">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-12 pb-14 border-b border-hairline">
+        <div class="md:col-span-5 space-y-4">
+          <div class="flex items-center gap-3">
+            <span class="w-6 h-6 border border-bengara/80 bg-bengara/15 text-bengara font-jp text-[10px] flex items-center justify-center rounded-[2px]">本流</span>
+            <span class="font-serif text-2xl tracking-[0.22em] text-ivory">HONRYU</span>
+          </div>
+          <p class="text-sm text-warmgray leading-relaxed max-w-sm">
+            Direct from century-old Japanese workshops to discerning collectors abroad. Every studio is visited, filmed, and documented on location by our founder from Aizu.
+          </p>
+          <p class="text-xs text-gold/90 pt-1">
+            All prices include international courier shipping &amp; U.S./North American import duties (DDP).
+          </p>
+        </div>
+
+        <div class="md:col-span-3 space-y-3 text-sm">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-medium">Navigation</p>
+          <ul class="space-y-2.5 text-warmgray">
+            <li><button onclick="navigate('home')" class="hover:text-ivory transition-colors">Home</button></li>
+            <li><button onclick="navigate('shop')" class="hover:text-ivory transition-colors">Shop Collection</button></li>
+            <li><button onclick="navigate('workshops')" class="hover:text-ivory transition-colors">Partner Workshops</button></li>
+            <li><button onclick="navigate('about')" class="hover:text-ivory transition-colors">Our Story &amp; Journey</button></li>
+          </ul>
+        </div>
+
+        <div class="md:col-span-4 space-y-3 text-sm">
+          <p class="text-[11px] uppercase tracking-[0.2em] text-gold font-medium">Client Care &amp; Policies</p>
+          <ul class="space-y-2.5 text-warmgray">
+            <li><button onclick="navigate('policy-returns')" class="hover:text-ivory transition-colors">Shipping &amp; Return Policy (5-Point Guarantee)</button></li>
+            <li><button onclick="navigate('policy-privacy')" class="hover:text-ivory transition-colors">Privacy Policy</button></li>
+            <li><button onclick="navigate('policy-terms')" class="hover:text-ivory transition-colors">Terms of Service</button></li>
+            <li><a href="https://www.youtube.com/watch?v=RTPTPlMqD-w" target="_blank" rel="noopener" class="hover:text-gold transition-colors inline-flex items-center gap-1.5">YouTube Documentary Channel ↗</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-warmgray">
+        <p>© 2026 HONRYU (本流). Dispatched directly from Japan.</p>
+        <p class="font-jp tracking-[0.25em] text-warmgray/80">百年続く手仕事の源流を、世界へ。</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div id="cart-overlay" onclick="toggleCart(false)" class="fixed inset-0 bg-black/75 backdrop-blur-xs z-50 hidden transition-opacity"></div>
+  <aside id="cart-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-charcoal border-l border-hairline z-50 transform translate-x-full transition-transform duration-300 flex flex-col shadow-2xl">
+    <div class="p-6 border-b border-hairline flex items-center justify-between">
+      <div>
+        <h2 class="font-serif text-2xl tracking-wide text-ivory">Your Selection</h2>
+        <p class="text-xs text-gold mt-0.5">Duties &amp; tracked courier from Japan included</p>
+      </div>
+      <button onclick="toggleCart(false)" class="p-2 text-warmgray hover:text-ivory rounded-full" aria-label="Close bag">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+    </div>
+
+    <div id="cart-items-container" class="flex-grow overflow-y-auto p-6 space-y-6"></div>
+
+    <div id="cart-footer" class="p-6 bg-obsidian border-t border-hairline space-y-4">
+      <div class="space-y-2 text-sm">
+        <div class="flex justify-between text-warmgray">
+          <span>International Tracked Courier</span>
+          <span class="text-ivory/80">Included</span>
+        </div>
+        <div class="flex justify-between text-warmgray">
+          <span>Import Duties &amp; Customs (DDP)</span>
+          <span class="text-ivory/80">Included</span>
+        </div>
+        <div class="flex justify-between text-base font-medium text-ivory pt-3 border-t border-hairline">
+          <span>Total (USD)</span>
+          <span id="cart-subtotal" class="text-gold">$0</span>
+        </div>
+      </div>
+      <button onclick="simulateCheckout()" class="w-full py-3.5 px-6 bg-gold text-obsidian font-medium text-xs tracking-[0.2em] uppercase hover:bg-ivory transition-colors rounded-[2px]">
+        Proceed to Shopify Checkout
+      </button>
+      <p class="text-[11px] text-center text-warmgray">Arrives in 7–12 business days · 14-day return policy</p>
+    </div>
+  </aside>
+
+  <!-- TOAST -->
+  <div id="toast-box" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 hidden">
+    <div class="bg-charcoalLight text-ivory px-5 py-3 rounded-[2px] shadow-2xl border border-gold/40 text-sm flex items-center gap-3">
+      <span class="w-2 h-2 rounded-full bg-gold"></span>
+      <span id="toast-message">Action completed</span>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 0. LOCAL IMAGE ASSETS (attached photos)
+    // =========================================================================
+    const IMG = {
+      yamadaPouches: 'images/yamada-pouches.png',   // Aizu Momen pouches
+      yamadaNoren:   'images/yamada-noren.png',     // Yamada workshop noren
+      akabekoClassic:'images/akabeko-classic.png',  // Traditional Akabeko
+      akabekoPlush:  'images/akabeko-plush.png'     // Akabeko plush
+    };
+
+    // =========================================================================
+    // 1. STRUCTURED DATA
+    // =========================================================================
+    const workshopsData = [
+      {
+        id: 'yamada-momen',
+        isPlaceholder: false,
+        nameEn: 'Yamada Cotton Weaving',
+        nameJp: '山田木綿織元',
+        craft: 'Aizu Momen Handwoven Cotton',
+        region: 'Nanokamachi, Aizuwakamatsu, Fukushima',
+        founded: 'Est. 1890s (130+ Years)',
+        youtubeId: 'RTPTPlMqD-w',
+        heroImage: IMG.yamadaNoren,
+        quote: '“The rhythm of the century-old Toyoda shuttle looms cannot be rushed. Each thread breathes with the mountain air of Aizu.”',
+        story: {
+          history: 'Founded over 130 years ago in Aizuwakamatsu, Yamada Cotton Weaving is one of the last remaining workshops preserving authentic Aizu Momen—a hardy, breathable cotton textile cultivated in the harsh winters of northern Japan since the Edo period.',
+          philosophy: 'Rather than upgrading to high-speed modern air-jet looms, the family maintains vintage Toyoda automatic shuttle looms from the early 20th century. Low tension weaving leaves microscopic air pockets between threads, allowing the fabric to trap warmth in winter and release moisture in summer.',
+          meaning: 'Historically worn by farmers and samurai retainers alike, Aizu Momen represents quiet resilience—a textile designed not for fleeting fashion, but to soften and grow more personal over decades of daily use.',
+          evolution: 'While once woven primarily as narrow bolts for traditional kimono and workwear (monpe), the workshop now adapts its signature striped patterns into contemporary stoles and everyday pieces suited for modern wardrobes worldwide.'
+        }
+      },
+      {
+        id: 'warabi-akabeko',
+        isPlaceholder: false,
+        nameEn: 'Warabi Workshop',
+        nameJp: '笑美（わらび）',
+        craft: 'Aizu Hariko & Hand-Painted Akabeko',
+        region: 'Aizuwakamatsu, Fukushima',
+        founded: 'Family Lineage Since c. 1870',
+        youtubeId: 'irSwZT2DXyg',
+        heroImage: IMG.akabekoClassic,
+        quote: '“When a child looks at the nodding head of an Akabeko, they feel calm. Every brushstroke on the eyes carries a wish for good health.”',
+        story: {
+          history: 'While the legend of Aizu’s red cow dates back over 400 years, Warabi’s direct family lineage began around 1870, when former Aizu domain retainers turned to papier-mâché craftsmanship to sustain their community after the Boshin War.',
+          philosophy: 'Every Akabeko is shaped by layering handmade washi paper over wooden molds, drying them naturally, splitting the shell to remove the core, and balancing the suspended head by hand so it nods gently at the slightest breeze.',
+          meaning: 'Painted in deep vermilion—a color believed in Japanese folklore to ward off smallpox and misfortune—the black spots represent healed marks, turning the figure into a beloved talisman of protection and recovery.',
+          evolution: 'Despite mass-produced souvenirs flooding tourist shops, Warabi refuses to compromise on natural pigments, hand-carved wooden molds, and expressive freehand brushwork that gives each piece its own gentle personality.'
+        }
+      },
+      {
+        id: 'karikari-urushi',
+        isPlaceholder: true,
+        nameEn: 'Karikari Lacquerware',
+        nameJp: '仮仮工房（テスト用）',
+        craft: 'Aizu-Nuri Urushi Lacquerware',
+        region: 'Aizuwakamatsu, Fukushima (Placeholder)',
+        founded: 'Est. 1912 [Draft]',
+        youtubeId: null,
+        heroImage: 'https://images.unsplash.com/photo-1578632292335-df3abbb0d586?auto=format&fit=crop&w=1400&q=85',
+        quote: '“True urushi deepens in luster over twenty years of daily meals. It is meant to be held against your lips, not locked behind glass.”',
+        story: {
+          history: '[MVP Scale Test Entry] Established in 1912 to refine multi-layered natural urushi sap coatings over locally turned keyaki zelkova wood.',
+          philosophy: 'Over twenty coats of raw lacquer are applied and wet-sanded with magnolia charcoal in humidity-controlled wooden chambers.',
+          meaning: 'In Japanese dining culture, wooden lacquerware insulates hot broth while feeling weightless and warm in the palms.',
+          evolution: 'Adapting classic ceremonial forms into minimalist matte-black and deep-vermilion bowls suited for contemporary tables.'
+        }
+      },
+      {
+        id: 'hypothesis-kiln',
+        isPlaceholder: true,
+        nameEn: 'Hypothesis Kiln',
+        nameJp: '仮説窯（テスト用）',
+        craft: 'Wood-Fired Stoneware',
+        region: 'Mashiko, Tochigi (Placeholder)',
+        founded: 'Est. 1888 [Draft]',
+        youtubeId: null,
+        heroImage: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1400&q=85',
+        quote: '“We dig our own iron-rich clay from the hills behind the kiln and let four days of red pine ash paint the glaze.”',
+        story: {
+          history: '[MVP Scale Test Entry] Operating a climbing noborigama kiln since 1888, firing unglazed iron-rich stoneware with natural pine ash.',
+          philosophy: 'Embracing kiln transformation (yohen) where flame direction dictates every subtle russet and celadon speckle.',
+          meaning: 'Wabi-sabi vessels designed for daily tea rituals, celebrating asymmetry and tactile mineral grain.',
+          evolution: 'Working directly with tea practitioners abroad to proportion vessels for both sencha and pour-over coffee.'
+        }
+      },
+      {
+        id: 'kasetsu-glass',
+        isPlaceholder: true,
+        nameEn: 'Kasetsu Glassworks',
+        nameJp: '仮説硝子（テスト用）',
+        craft: 'Mouth-Blown Edo Glass',
+        region: 'Sumida, Tokyo (Placeholder)',
+        founded: 'Est. 1921 [Draft]',
+        youtubeId: null,
+        heroImage: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1400&q=85',
+        quote: '“Molten glass at 1,200 degrees remembers the breath of the artisan the instant it cools.”',
+        story: {
+          history: '[MVP Scale Test Entry] Founded in 1921 in Tokyo’s historic shitamachi glassmaking district.',
+          philosophy: 'Free-blown without rigid iron molds so light ripples naturally like clear mountain spring water.',
+          meaning: 'Elevating evening sake into a sensory experience of sound, clarity, and delicate lip thinness.',
+          evolution: 'Refining ultra-lightweight balance for international collectors.'
+        }
+      }
+    ];
+
+    const productsData = [
+      {
+        id: 'aizu-momen-stole',
+        isPlaceholder: false,
+        workshopId: 'yamada-momen',
+        title: 'Aizu Momen Handwoven Indigo & Persimmon Stole',
+        subtitle: 'Woven on vintage Toyoda shuttle looms · Softens with every wash',
+        price: 185,
+        deliveryEstimate: 'Arrives in 7–12 business days from Japan',
+        videoStartSeconds: 42,
+        dimensionsLabel: '180 cm × 36 cm (70.8" × 14.2")',
+        scaleCaption: 'Drape & length shown relative to standard torso proportion (180 cm full length)',
+        images: {
+          inUse: IMG.yamadaPouches,
+          detail: IMG.yamadaNoren
+        },
+        details: {
+          whatItIs: 'A year-round lightweight cotton stole hand-finished in Aizuwakamatsu using authentic Aizu Momen weave.',
+          howItsMade: 'Spun cotton yarns are dyed in deep indigo and earthy persimmon tones before being woven slowly under low tension on 100-year-old Toyoda shuttle looms, creating subtle horizontal slubs that trap air.',
+          meaning: 'The traditional striped motif (shima) has been worn in northern Japan for centuries as a symbol of endurance and understated dignity.',
+          useAndCare: 'Wrap loosely in spring and autumn, or layer under wool coats in winter. Hand wash cold or machine wash in a mesh bag on gentle cycle; hang dry in shade. The fabric grows remarkably softer over time.',
+          dimensionsAndMaterials: '100% Japanese Cotton (Aizu Momen) · 180 cm × 36 cm (approx. 70.8" × 14.2") plus hand-knotted fringe · Weight: 115g.'
+        }
+      },
+      {
+        id: 'akabeko-classic-red',
+        isPlaceholder: false,
+        workshopId: 'warabi-akabeko',
+        title: 'Traditional Hand-Painted Akabeko (Size No. 3)',
+        subtitle: 'Handmade Aizu washi papier-mâché · Counterbalanced nodding head',
+        price: 95,
+        deliveryEstimate: 'Arrives in 7–12 business days from Japan',
+        videoStartSeconds: 65,
+        dimensionsLabel: '15.0 cm L × 9.5 cm H × 6.5 cm W (5.9" × 3.7" × 2.5")',
+        scaleCaption: 'Fits comfortably in the palm of one hand (15 cm length)',
+        images: {
+          inUse: IMG.akabekoClassic,
+          detail: IMG.akabekoPlush
+        },
+        details: {
+          whatItIs: 'An authentic Aizu Akabeko ("Red Cow") papier-mâché figure, handcrafted from start to finish by the Warabi family in Aizuwakamatsu.',
+          howItsMade: 'Layers of local kozo washi paper are pasted over a carved wooden mold, sun-dried, split open to remove the mold, rejoined, coated in gofun (crushed seashell white), painted in vermilion, and balanced by hand with an internal counterweighted neck.',
+          meaning: 'For over four centuries, people in Aizu have placed Akabeko in their homes to protect children from illness and bring quiet resilience during difficult times. Each gentle nod of its head is said to affirm good fortune.',
+          useAndCare: 'Place on a bookshelf, desk, or entryway console away from direct moisture and prolonged harsh sunlight. Dust gently with a dry soft brush.',
+          dimensionsAndMaterials: 'Handmade Washi Paper, Natural Gofun Pigment, Lacquer Finish · 15.0 cm × 9.5 cm × 6.5 cm · Packaged in a signed Paulownia wood keepsake box.'
+        }
+      },
+      {
+        id: 'urushi-soup-bowl-draft',
+        isPlaceholder: true,
+        workshopId: 'karikari-urushi',
+        title: 'Aizu-Nuri Vermilion & Sumi Urushi Soup Bowl',
+        subtitle: 'Turned Japanese zelkova wood · 20 layers of natural urushi',
+        price: 140,
+        deliveryEstimate: 'Arrives in 7–12 business days from Japan',
+        videoStartSeconds: 0,
+        dimensionsLabel: '12.2 cm Dia × 7.8 cm H (4.8" × 3.1")',
+        scaleCaption: 'Classic Japanese miso & clear broth bowl proportion',
+        images: {
+          inUse: 'https://images.unsplash.com/photo-1578632292335-df3abbb0d586?auto=format&fit=crop&w=1100&q=85',
+          detail: 'https://images.unsplash.com/photo-1578632292335-df3abbb0d586?auto=format&fit=crop&w=1100&q=85'
+        },
+        details: {
+          whatItIs: '[MVP Placeholder Item] Hand-turned keyaki wood bowl finished in matte sumi black exterior and deep bengara vermilion interior.',
+          howItsMade: 'Seasoned zelkova wood is turned along the horizontal grain to prevent warping, then coated in successive layers of natural urushi tree sap.',
+          meaning: 'Designed to keep soup piping hot while remaining cool and silky to the touch.',
+          useAndCare: 'Hand wash with warm water and soft sponge. Wipe dry with a soft cotton cloth. Not dishwasher or microwave safe.',
+          dimensionsAndMaterials: 'Japanese Zelkova Wood, Natural Urushi Lacquer · 12.2 cm × 7.8 cm.'
+        }
+      },
+      {
+        id: 'ash-glaze-yunomi-draft',
+        isPlaceholder: true,
+        workshopId: 'hypothesis-kiln',
+        title: 'Noborigama Pine-Ash Glaze Yunomi Teacup',
+        subtitle: '4-day wood firing · Natural iron & pine ash speckles',
+        price: 110,
+        deliveryEstimate: 'Arrives in 7–12 business days from Japan',
+        videoStartSeconds: 0,
+        dimensionsLabel: '8.4 cm Dia × 9.2 cm H (3.3" × 3.6")',
+        scaleCaption: '220 ml capacity · Balanced two-hand tea cup silhouette',
+        images: {
+          inUse: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1100&q=85',
+          detail: 'https://images.unsplash.com/photo-1565193566173-7a0ee3dbe261?auto=format&fit=crop&w=1100&q=85'
+        },
+        details: {
+          whatItIs: '[MVP Placeholder Item] Wheel-thrown stoneware yunomi fired in a wood-burning climbing kiln.',
+          howItsMade: 'Coarse mountain clay is thrown by hand and fired for 96 hours using split red pine, allowing natural wood ash to melt into a one-of-a-kind celadon-russet glaze.',
+          meaning: 'Every firing produces unrepeatable landscape markings across the clay body.',
+          useAndCare: 'Rinse with warm water before first use. Hand wash only.',
+          dimensionsAndMaterials: 'Mashiko Mountain Stoneware Clay, Natural Pine Ash · 8.4 cm × 9.2 cm (220 ml).'
+        }
+      },
+      {
+        id: 'blown-sake-set-draft',
+        isPlaceholder: true,
+        workshopId: 'kasetsu-glass',
+        title: 'Mouth-Blown Rippled Sake Carafe & Ochoko Set',
+        subtitle: 'Mold-free Edo glass · 1 Tokkuri carafe & 2 tasting cups',
+        price: 165,
+        deliveryEstimate: 'Arrives in 7–12 business days from Japan',
+        videoStartSeconds: 0,
+        dimensionsLabel: 'Carafe: 14.5 cm H · Cups: 5.5 cm H',
+        scaleCaption: '300 ml carafe with two 65 ml tasting cups',
+        images: {
+          inUse: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1100&q=85',
+          detail: 'https://images.unsplash.com/photo-1513558161293-cdaf765ed2fd?auto=format&fit=crop&w=1100&q=85'
+        },
+        details: {
+          whatItIs: '[MVP Placeholder Item] Hand-blown chilled sake vessel set featuring subtle organic water-ripple contours.',
+          howItsMade: 'Gathered from a 1,200°C furnace and shaped purely by centrifugal spin and breath without metal molds.',
+          meaning: 'Celebrates the clarity and seasonal coolness of Japanese daiginjo sake.',
+          useAndCare: 'Hand wash in lukewarm water. Avoid sudden thermal shock.',
+          dimensionsAndMaterials: 'Lead-free Soda-Lime Crystal Glass · Carafe 300 ml, Cups 65 ml each.'
+        }
+      }
+    ];
+
+    // =========================================================================
+    // 2. STATE
+    // =========================================================================
+    let state = {
+      view: 'home',
+      selectedProductId: 'aizu-momen-stole',
+      selectedWorkshopId: 'yamada-momen',
+      shopFilterWorkshop: 'all',
+      showPlaceholders: true,
+      activeGallerySlide: 0,
+      giftWrapSelected: true,
+      cart: []
+    };
+
+    // =========================================================================
+    // 3. HELPERS & NAVIGATION
+    // =========================================================================
+    function getWorkshop(id) { return workshopsData.find(w => w.id === id); }
+    function getProduct(id) { return productsData.find(p => p.id === id); }
+    function getVisibleWorkshops() {
+      return state.showPlaceholders ? workshopsData : workshopsData.filter(w => !w.isPlaceholder);
+    }
+    function getVisibleProducts() {
+      return state.showPlaceholders ? productsData : productsData.filter(p => !p.isPlaceholder);
+    }
+
+    function toggleDraftVisibility() {
+      state.showPlaceholders = document.getElementById('togglePlaceholders').checked;
+      render();
+    }
+
+    function navigate(view, paramId = null) {
+      state.view = view;
+      if (view === 'product' && paramId) {
+        state.selectedProductId = paramId;
+        state.activeGallerySlide = 0;
+        state.giftWrapSelected = true;
+      }
+      if (view === 'workshop-detail' && paramId) {
+        state.selectedWorkshopId = paramId;
+      }
+      if (view === 'shop' && paramId) {
+        state.shopFilterWorkshop = paramId;
+      } else if (view === 'shop') {
+        state.shopFilterWorkshop = 'all';
+      }
+      updateHeaderNavHighlight();
+      render();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function updateHeaderNavHighlight() {
+      document.querySelectorAll('.nav-link').forEach(el => {
+        el.classList.remove('border-gold', 'text-ivory');
+        el.classList.add('border-transparent', 'text-warmgray');
+      });
+      let id = null;
+      if (state.view === 'shop' || state.view === 'product') id = 'nav-shop';
+      else if (state.view === 'workshops' || state.view === 'workshop-detail') id = 'nav-workshops';
+      else if (state.view === 'about') id = 'nav-about';
+      if (id) {
+        const el = document.getElementById(id);
+        el.classList.remove('border-transparent', 'text-warmgray');
+        el.classList.add('border-gold', 'text-ivory');
+      }
+    }
+
+    function showToast(msg) {
+      const box = document.getElementById('toast-box');
+      document.getElementById('toast-message').textContent = msg;
+      box.classList.remove('hidden');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => box.classList.add('hidden'), 3200);
+    }
+
+    // =========================================================================
+    // 4. LAZY YOUTUBE FACADE
+    // =========================================================================
+    function renderVideoFacade(youtubeId, title, subtitle, startSeconds = 0, aspectClass = 'aspect-video') {
+      if (!youtubeId) {
+        return `
+          <div class="${aspectClass} w-full bg-charcoal border border-hairline corner-frame rounded-[2px] flex flex-col items-center justify-center p-8 text-center">
+            <span class="font-jp text-xs tracking-[0.35em] text-gold/80 uppercase mb-3">準備中 · COMING SOON</span>
+            <p class="font-serif text-2xl sm:text-3xl text-ivory">Documentary Film in Production</p>
+            <p class="text-xs text-warmgray max-w-md mt-2.5 leading-relaxed">
+              For draft workshops without published footage yet, HONRYU displays this gallery slate until the field documentary is released.
+            </p>
+          </div>
+        `;
+      }
+
+      const thumbUrl = `https://i.ytimg.com/vi/${youtubeId}/hqdefault.jpg`;
+      const containerId = `yt-player-${youtubeId}-${startSeconds}-${Math.floor(Math.random()*10000)}`;
+
+      return `
+        <div id="${containerId}" class="${aspectClass} w-full relative overflow-hidden rounded-[2px] bg-black group cursor-pointer border border-hairline corner-frame shadow-2xl"
+             onclick="activateYouTubeEmbed('${containerId}', '${youtubeId}', ${startSeconds})">
+          <img src="${thumbUrl}" alt="${title}"
+               onerror="this.onerror=null;this.src='${IMG.yamadaNoren}'"
+               class="w-full h-full object-cover opacity-75 group-hover:scale-105 group-hover:opacity-90 transition-all duration-700" />
+          <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/30 to-transparent"></div>
+          <div class="absolute inset-0 flex items-center justify-center">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-full bg-obsidian/80 backdrop-blur-sm border border-gold/70 text-gold flex items-center justify-center shadow-[0_0_30px_rgba(0,0,0,0.8)] group-hover:bg-gold group-hover:text-obsidian transition-all duration-300 group-hover:scale-105">
+              <svg class="w-6 h-6 sm:w-7 sm:h-7 ml-1" fill="currentColor" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+            </div>
+          </div>
+          <div class="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex flex-wrap items-end justify-between gap-2 text-ivory">
+            <div>
+              <p class="text-[11px] uppercase tracking-[0.22em] text-gold mb-1">${subtitle}</p>
+              <p class="font-serif text-xl sm:text-2xl leading-snug">${title}</p>
+            </div>
+            ${startSeconds > 0 ? `
+              <span class="text-xs bg-obsidian/90 backdrop-blur-sm border border-gold/40 px-3 py-1 rounded-[2px] text-gold">
+                Starts at ${Math.floor(startSeconds/60)}:${String(startSeconds%60).padStart(2,'0')} (Piece Featured)
+              </span>
+            ` : `
+              <span class="text-xs bg-obsidian/90 backdrop-blur-sm border border-hairline px-3 py-1 rounded-[2px] text-warmgray group-hover:text-ivory">Play Film</span>
+            `}
+          </div>
+        </div>
+      `;
+    }
+
+    function activateYouTubeEmbed(containerId, youtubeId, startSeconds) {
+      const container = document.getElementById(containerId);
+      if (!container) return;
+      const startParam = startSeconds > 0 ? `&start=${startSeconds}` : '';
+      container.innerHTML = `
+        <iframe class="w-full h-full"
+          src="https://www.youtube-nocookie.com/embed/${youtubeId}?autoplay=1&rel=0${startParam}"
+          title="HONRYU Workshop Documentary" frameborder="0"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+          allowfullscreen></iframe>
+      `;
+    }
+
+    // =========================================================================
+    // 5. SIZE SCALE SVG
+    // =========================================================================
+    function renderSizeScaleSVG(product) {
+      return `
+        <div class="w-full h-full bg-charcoal flex flex-col items-center justify-center p-6 sm:p-10 relative select-none">
+          <span class="absolute top-4 left-4 text-[10px] uppercase tracking-[0.2em] text-gold bg-obsidian/90 px-3 py-1 rounded-[2px] border border-hairline">
+            Scale &amp; Proportion Blueprint
+          </span>
+          <svg viewBox="0 0 420 260" class="w-full max-w-md h-auto">
+            <line x1="40" y1="210" x2="380" y2="210" stroke="#24221F" stroke-width="1.5" />
+            <line x1="60" y1="40" x2="60" y2="210" stroke="#24221F" stroke-width="1" stroke-dasharray="3 3" />
+            <g transform="translate(75, 115)" opacity="0.7">
+              <path d="M18,95 L18,52 C18,48 23,48 23,52 L23,70 L26,70 L26,38 C26,34 31,34 31,38 L31,68 L34,68 L34,35 C34,31 39,31 39,35 L39,68 L42,68 L42,42 C42,38 47,38 47,42 L47,76 C52,70 57,66 60,69 C63,72 56,84 48,95 Z"
+                    fill="none" stroke="#9C968B" stroke-width="1.5" stroke-linejoin="round"/>
+              <text x="34" y="112" text-anchor="middle" fill="#9C968B" font-size="9" font-family="Plus Jakarta Sans">Avg. Hand (~18 cm)</text>
+            </g>
+            ${product.id === 'aizu-momen-stole' ? `
+              <rect x="175" y="48" width="160" height="145" rx="2" fill="#C6A87C" fill-opacity="0.12" stroke="#C6A87C" stroke-width="1.5"/>
+              <line x1="195" y1="48" x2="195" y2="193" stroke="#F2EFE9" stroke-width="1" stroke-opacity="0.3"/>
+              <line x1="210" y1="48" x2="210" y2="193" stroke="#B83A2D" stroke-width="2" stroke-opacity="0.75"/>
+              <line x1="305" y1="48" x2="305" y2="193" stroke="#F2EFE9" stroke-width="1" stroke-opacity="0.3"/>
+              <text x="255" y="124" text-anchor="middle" fill="#F2EFE9" font-size="11" font-family="Cormorant Garamond" font-style="italic">Full Length: 180 cm (70.8")</text>
+              <text x="255" y="140" text-anchor="middle" fill="#9C968B" font-size="9.5" font-family="Plus Jakarta Sans">Width: 36 cm (14.2")</text>
+            ` : product.id === 'akabeko-classic-red' ? `
+              <g transform="translate(190, 95)">
+                <rect x="28" y="32" width="92" height="52" rx="16" fill="#B83A2D" fill-opacity="0.9" />
+                <ellipse cx="24" cy="40" rx="22" ry="15" fill="#B83A2D" />
+                <rect x="38" y="78" width="10" height="28" rx="3" fill="#B83A2D" />
+                <rect x="102" y="78" width="10" height="28" rx="3" fill="#B83A2D" />
+                <circle cx="17" cy="36" r="3" fill="#F2EFE9" />
+                <circle cx="58" cy="52" r="4" fill="#0B0A09" />
+                <circle cx="76" cy="58" r="5" fill="#0B0A09" />
+                <circle cx="95" cy="50" r="4" fill="#0B0A09" />
+              </g>
+              <text x="255" y="72" text-anchor="middle" fill="#F2EFE9" font-size="11" font-family="Plus Jakarta Sans" font-weight="500">15.0 cm (5.9") Length × 9.5 cm (3.7") Height</text>
+            ` : `
+              <path d="M205,95 Q205,175 255,175 Q305,175 305,95 Z" fill="#C6A87C" fill-opacity="0.14" stroke="#C6A87C" stroke-width="1.5"/>
+              <line x1="205" y1="95" x2="305" y2="95" stroke="#C6A87C" stroke-width="1.5"/>
+              <text x="255" y="75" text-anchor="middle" fill="#F2EFE9" font-size="10.5" font-family="Plus Jakarta Sans">${product.dimensionsLabel}</text>
+            `}
+            <line x1="175" y1="224" x2="335" y2="224" stroke="#C6A87C" stroke-width="1" />
+            <line x1="175" y1="219" x2="175" y2="229" stroke="#C6A87C" stroke-width="1" />
+            <line x1="335" y1="219" x2="335" y2="229" stroke="#C6A87C" stroke-width="1" />
+            <text x="255" y="242" text-anchor="middle" fill="#C6A87C" font-size="10" font-family="Plus Jakarta Sans">${product.dimensionsLabel}</text>
+          </svg>
+          <p class="text-xs text-warmgray text-center mt-2 max-w-sm">${product.scaleCaption}</p>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 6. PRODUCT CARD
+    // =========================================================================
+    function renderProductCard(product) {
+      const workshop = getWorkshop(product.workshopId);
+      return `
+        <article onclick="navigate('product', '${product.id}')" class="group cursor-pointer flex flex-col bg-charcoal/50 border border-hairline hover:border-gold/50 rounded-[2px] p-3.5 transition-all duration-500 corner-frame">
+          <div class="relative aspect-[4/5] w-full overflow-hidden rounded-[2px] bg-black mb-4">
+            <img src="${product.images.inUse}" alt="${product.title}"
+                 onerror="this.onerror=null;this.src='https://placehold.co/800x1000/141311/C6A87C?text=HONRYU+Craft'"
+                 class="w-full h-full object-cover brightness-95 group-hover:brightness-105 group-hover:scale-105 transition-all duration-700 ease-out" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian/60 via-transparent to-transparent opacity-60"></div>
+            ${product.isPlaceholder ? `
+              <span class="absolute top-3 left-3 bg-obsidian/90 border border-hairline text-warmgray text-[10px] tracking-[0.14em] uppercase px-2.5 py-1 rounded-[2px]">MVP Draft · Remove Before Launch</span>
+            ` : ''}
+            <div class="absolute bottom-3 right-3 opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-obsidian/90 text-gold text-xs px-3 py-1.5 rounded-[2px] border border-gold/40">Examine Piece →</div>
+          </div>
+          <div class="px-1 flex-grow flex flex-col">
+            <div class="flex items-center justify-between text-[11px] uppercase tracking-wider text-gold/90 mb-1.5">
+              <span>${workshop.nameEn}</span>
+              <span class="text-warmgray">${workshop.founded.replace(' [Draft]', '')}</span>
+            </div>
+            <h3 class="font-serif text-xl sm:text-2xl text-ivory group-hover:text-gold transition-colors leading-snug mb-2">${product.title}</h3>
+            <div class="mt-auto pt-3 border-t border-hairline flex items-baseline justify-between">
+              <span class="text-sm font-medium text-ivory">$${product.price} USD</span>
+              <span class="text-[11px] text-warmgray">Duties &amp; shipping incl.</span>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    // =========================================================================
+    // 7. PAGE RENDERERS
+    // =========================================================================
+    function renderHomePage() {
+      const products = getVisibleProducts();
+      const workshops = getVisibleWorkshops();
+      const featuredWorkshop = getWorkshop('yamada-momen');
+
+      return `
+        <section class="sumi-ambiance border-b border-hairline">
+          <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-12 sm:pt-16 pb-24">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 pb-9 mb-12 border-b border-hairline">
+              <div class="max-w-3xl">
+                <div class="flex items-center gap-3 mb-3.5">
+                  <span class="h-[1px] w-8 bg-gold"></span>
+                  <p class="text-xs uppercase tracking-[0.25em] text-gold font-medium">Curated Japanese Heritage</p>
+                </div>
+                <h1 class="font-serif text-3xl sm:text-5xl lg:text-[46px] text-ivory leading-[1.16] font-normal">
+                  Crafts from Japanese workshops with 100+ years of roots — visited and filmed by us.
+                </h1>
+              </div>
+              <div class="hidden lg:flex items-center gap-3 text-warmgray">
+                <span class="vertical-jp font-jp text-xs tracking-[0.38em] border-l border-gold/40 pl-3 py-1 text-gold/90">本流の器と布</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+              ${products.map(p => renderProductCard(p)).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-charcoal border-b border-hairline py-24">
+          <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+              <div>
+                <p class="text-xs uppercase tracking-[0.24em] text-gold mb-2">The Makers</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-ivory">Partner Workshops</h2>
+              </div>
+              <button onclick="navigate('workshops')" class="text-xs uppercase tracking-[0.18em] text-gold hover:text-ivory underline underline-offset-4 transition-colors self-start sm:self-auto">Explore all workshops →</button>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+              ${workshops.map(w => `
+                <div onclick="navigate('workshop-detail', '${w.id}')" class="bg-obsidian border border-hairline hover:border-gold/50 rounded-[2px] overflow-hidden cursor-pointer group flex flex-col transition-all duration-500 corner-frame">
+                  <div class="aspect-[16/10] overflow-hidden relative bg-black">
+                    <img src="${w.heroImage}" alt="${w.nameEn}"
+                         onerror="this.onerror=null;this.src='https://placehold.co/900x600/141311/C6A87C?text=${encodeURIComponent(w.nameEn)}'"
+                         class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                    <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-transparent to-transparent"></div>
+                    ${w.isPlaceholder ? `<span class="absolute top-3 left-3 bg-obsidian/90 border border-hairline text-warmgray text-[10px] uppercase tracking-widest px-2.5 py-1 rounded-[2px]">Draft Workshop</span>` : ''}
+                  </div>
+                  <div class="p-6 flex-grow flex flex-col">
+                    <div class="flex items-center justify-between text-xs text-warmgray mb-2">
+                      <span>${w.region.replace(' (Placeholder)', '')}</span>
+                      <span class="text-gold/90">${w.founded.replace(' [Draft]', '')}</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-ivory group-hover:text-gold transition-colors">
+                      ${w.nameEn} <span class="font-jp text-sm text-warmgray ml-1.5">${w.nameJp}</span>
+                    </h3>
+                    <p class="text-xs text-bengara mt-1 mb-4 uppercase tracking-wider">${w.craft}</p>
+                    <p class="text-warmgray italic font-serif text-lg leading-relaxed mt-auto pt-4 border-t border-hairline">${w.quote}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-4 sm:px-8 py-24 border-b border-hairline">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+            <div class="lg:col-span-5 space-y-6">
+              <div class="flex items-center gap-3">
+                <span class="w-2 h-2 rounded-full bg-bengara"></span>
+                <p class="text-xs uppercase tracking-[0.22em] text-gold font-medium">Latest Field Documentary</p>
+              </div>
+              <h2 class="font-serif text-3xl sm:text-4xl text-ivory leading-tight">Inside Yamada Cotton Weaving: Century-Old Looms in Aizu</h2>
+              <p class="text-sm text-warmgray leading-relaxed">
+                We traveled to Nanokamachi in Aizuwakamatsu to film the vintage Toyoda shuttle looms still weaving authentic Aizu Momen cotton today. Hear directly from the artisans keeping this northern textile alive.
+              </p>
+              <div class="pt-2 flex flex-wrap gap-4">
+                <button onclick="navigate('workshop-detail', 'yamada-momen')" class="px-5 py-3 bg-gold text-obsidian font-medium text-xs uppercase tracking-[0.18em] rounded-[2px] hover:bg-ivory transition-colors">Read Workshop Story</button>
+                <button onclick="navigate('product', 'aizu-momen-stole')" class="px-5 py-3 border border-hairline bg-charcoal text-ivory text-xs uppercase tracking-[0.18em] rounded-[2px] hover:border-gold transition-colors">Shop Featured Stole</button>
+              </div>
+            </div>
+            <div class="lg:col-span-7">
+              ${renderVideoFacade(featuredWorkshop.youtubeId, 'Yamada Cotton Weaving (山田木綿織元) — Full Workshop Film', 'Filmed on location in Aizuwakamatsu, Fukushima', 0)}
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-charcoal/60 border-b border-hairline py-24">
+          <div class="max-w-7xl mx-auto px-4 sm:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-16">
+              <p class="text-xs uppercase tracking-[0.25em] text-gold mb-2">Our Standard</p>
+              <h2 class="font-serif text-3xl sm:text-4xl text-ivory">The HONRYU Promise</h2>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+              <div class="bg-obsidian border border-hairline p-8 rounded-[2px] space-y-4 corner-frame">
+                <span class="font-serif text-3xl text-gold block">01</span>
+                <h3 class="font-serif text-2xl text-ivory">Visited &amp; Filmed by Us</h3>
+                <p class="text-sm text-warmgray leading-relaxed">Every workshop on HONRYU is personally visited and documented on film by our Aizu-born founder. No middleman catalogs—only genuine human connection.</p>
+              </div>
+              <div class="bg-obsidian border border-hairline p-8 rounded-[2px] space-y-4 corner-frame">
+                <span class="font-serif text-3xl text-gold block">02</span>
+                <h3 class="font-serif text-2xl text-ivory">100+ Years of Roots</h3>
+                <p class="text-sm text-warmgray leading-relaxed">We partner exclusively with multi-generational studios preserving living regional heritage, authentic materials, and time-honored techniques.</p>
+              </div>
+              <div class="bg-obsidian border border-hairline p-8 rounded-[2px] space-y-4 corner-frame">
+                <span class="font-serif text-3xl text-gold block">03</span>
+                <h3 class="font-serif text-2xl text-ivory">Duties &amp; Shipping Included</h3>
+                <p class="text-sm text-warmgray leading-relaxed">Zero surprise customs bills at your door. Every price includes international tracked courier shipping from Japan and pre-paid import duties (7–12 business days).</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="max-w-3xl mx-auto px-4 sm:px-8 pt-24 text-center">
+          <p class="font-jp text-xs tracking-[0.35em] text-gold mb-3">便り · DISPATCHES FROM JAPAN</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-ivory mb-4">Get notified when a new workshop film is released.</h2>
+          <p class="text-sm text-warmgray mb-8 max-w-lg mx-auto leading-relaxed">Receive occasional dispatches when we visit a new century-old workshop and release small-batch pieces from the journey.</p>
+          <form onsubmit="handleNewsletterSubmit(event)" class="flex flex-col sm:flex-row gap-3 max-w-md mx-auto">
+            <input type="email" required placeholder="Enter your email address"
+                   class="flex-grow px-4 py-3.5 bg-charcoal border border-hairline rounded-[2px] text-sm text-ivory placeholder-warmgray/60 focus:outline-none focus:border-gold" />
+            <button type="submit" class="px-6 py-3.5 bg-gold text-obsidian font-medium text-xs uppercase tracking-[0.18em] rounded-[2px] hover:bg-ivory transition-colors">Subscribe</button>
+          </form>
+        </section>
+      `;
+    }
+
+    function renderProductDetailPage() {
+      const product = getProduct(state.selectedProductId) || productsData[0];
+      const workshop = getWorkshop(product.workshopId);
+      const sameWorkshopItems = getVisibleProducts().filter(p => p.workshopId === workshop.id && p.id !== product.id);
+      const otherWorkshopItems = getVisibleProducts().filter(p => p.workshopId !== workshop.id).slice(0, 3);
+
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-8 pb-24">
+          <nav class="text-xs text-warmgray mb-8 flex items-center gap-2">
+            <button onclick="navigate('home')" class="hover:text-ivory">Home</button><span>/</span>
+            <button onclick="navigate('shop')" class="hover:text-ivory">Shop</button><span>/</span>
+            <button onclick="navigate('workshop-detail', '${workshop.id}')" class="hover:text-gold">${workshop.nameEn}</button><span>/</span>
+            <span class="text-ivory/80 truncate">${product.title}</span>
+          </nav>
+
+          <section class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 pb-20 border-b border-hairline">
+            <div class="lg:col-span-7 space-y-4">
+              <div class="aspect-[4/3] sm:aspect-[5/4] w-full rounded-[2px] overflow-hidden border border-hairline bg-black corner-frame">
+                ${state.activeGallerySlide === 0 ? `
+                  <img src="${product.images.inUse}" alt="${product.title} in use" class="w-full h-full object-cover" />
+                ` : state.activeGallerySlide === 1 ? `
+                  ${renderSizeScaleSVG(product)}
+                ` : `
+                  <img src="${product.images.detail}" alt="${product.title} craftsmanship detail" class="w-full h-full object-cover" />
+                `}
+              </div>
+              <div class="grid grid-cols-3 gap-3">
+                <button onclick="setGallerySlide(0)" class="p-3 text-left rounded-[2px] border transition-all ${state.activeGallerySlide === 0 ? 'border-gold bg-charcoal' : 'border-hairline bg-obsidian hover:border-warmgray/60'}">
+                  <span class="block text-[10px] uppercase tracking-wider ${state.activeGallerySlide === 0 ? 'text-gold' : 'text-warmgray'}">01 · Context</span>
+                  <span class="text-xs font-medium text-ivory">In-Use Scene</span>
+                </button>
+                <button onclick="setGallerySlide(1)" class="p-3 text-left rounded-[2px] border transition-all ${state.activeGallerySlide === 1 ? 'border-gold bg-charcoal' : 'border-hairline bg-obsidian hover:border-warmgray/60'}">
+                  <span class="block text-[10px] uppercase tracking-wider ${state.activeGallerySlide === 1 ? 'text-gold' : 'text-warmgray'}">02 · Dimensions</span>
+                  <span class="text-xs font-medium text-ivory">Size &amp; Scale</span>
+                </button>
+                <button onclick="setGallerySlide(2)" class="p-3 text-left rounded-[2px] border transition-all ${state.activeGallerySlide === 2 ? 'border-gold bg-charcoal' : 'border-hairline bg-obsidian hover:border-warmgray/60'}">
+                  <span class="block text-[10px] uppercase tracking-wider ${state.activeGallerySlide === 2 ? 'text-gold' : 'text-warmgray'}">03 · Texture</span>
+                  <span class="text-xs font-medium text-ivory">Craft Detail</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="lg:col-span-5 flex flex-col justify-center space-y-6">
+              ${product.isPlaceholder ? `
+                <div class="bg-charcoal border border-bengara/50 px-4 py-2.5 rounded-[2px] text-xs text-ivory/90">
+                  <strong class="text-bengara">MVP Placeholder Item:</strong> Used to test multi-workshop catalog layout. Remove prior to public launch.
+                </div>
+              ` : ''}
+              <div>
+                <button onclick="navigate('workshop-detail', '${workshop.id}')" class="text-xs uppercase tracking-[0.22em] text-gold hover:underline font-medium">
+                  ${workshop.nameEn} (${workshop.nameJp}) · ${workshop.founded.replace(' [Draft]', '')}
+                </button>
+                <h1 class="font-serif text-3xl sm:text-4xl text-ivory mt-2.5 leading-tight">${product.title}</h1>
+                <p class="text-sm text-warmgray mt-2">${product.subtitle}</p>
+              </div>
+              <div class="py-5 border-y border-hairline">
+                <div class="flex flex-wrap items-baseline gap-3">
+                  <span class="text-2xl sm:text-3xl font-serif text-ivory">$${product.price} USD</span>
+                  <span class="text-[11px] text-gold bg-charcoal px-3 py-1 rounded-[2px] border border-gold/30">Duties &amp; International Shipping Included</span>
+                </div>
+                <p class="text-xs text-warmgray mt-2.5">No hidden customs fees on delivery. Shipped directly from our inventory in Japan.</p>
+              </div>
+              <label class="flex items-start gap-3.5 p-4 rounded-[2px] border border-hairline bg-charcoal/80 hover:border-gold/40 transition-colors cursor-pointer">
+                <input type="checkbox" ${state.giftWrapSelected ? 'checked' : ''} onchange="state.giftWrapSelected = this.checked" class="mt-0.5 accent-gold rounded cursor-pointer" />
+                <div class="text-xs">
+                  <span class="font-medium text-ivory block">Complimentary Washi &amp; Mizuhiki Gift Wrapping</span>
+                  <span class="text-warmgray mt-0.5 block">Includes a printed English monograph card from the workshop.</span>
+                </div>
+              </label>
+              <button onclick="addToCart('${product.id}')" class="w-full py-4 px-6 bg-gold text-obsidian font-medium text-xs uppercase tracking-[0.22em] rounded-[2px] hover:bg-ivory transition-colors shadow-lg">
+                Add to Bag — $${product.price} USD
+              </button>
+              <div class="space-y-2.5 text-xs text-warmgray pt-1">
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"/></svg>
+                  <span><strong class="text-ivory font-medium">Estimated Delivery:</strong> ${product.deliveryEstimate}</span>
+                </div>
+                <div class="flex items-center gap-2.5">
+                  <svg class="w-4 h-4 text-gold shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                  <span>14-day returns accepted · <button onclick="navigate('policy-returns')" class="underline text-ivory/90 hover:text-gold">Read Return &amp; Customs Refund Policy</button></span>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <section class="py-14 border-b border-hairline">
+            <div class="bg-charcoal border border-hairline rounded-[2px] p-6 sm:p-10 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 corner-frame">
+              <div class="space-y-3 max-w-2xl">
+                <p class="text-xs uppercase tracking-[0.22em] text-gold">Made By</p>
+                <h2 class="font-serif text-2xl sm:text-3xl text-ivory">${workshop.nameEn} <span class="font-jp text-base text-warmgray ml-2">${workshop.nameJp}</span></h2>
+                <p class="text-xs text-warmgray">${workshop.region.replace(' (Placeholder)', '')} · ${workshop.founded.replace(' [Draft]', '')}</p>
+                <blockquote class="font-serif italic text-xl sm:text-2xl text-ivory/90 pt-1">${workshop.quote}</blockquote>
+              </div>
+              <button onclick="navigate('workshop-detail', '${workshop.id}')" class="shrink-0 px-6 py-3.5 border border-gold/60 text-gold text-xs uppercase tracking-[0.18em] rounded-[2px] hover:bg-gold hover:text-obsidian transition-colors">Visit Workshop Page →</button>
+            </div>
+          </section>
+
+          <section class="py-16 border-b border-hairline">
+            <div class="max-w-4xl mx-auto space-y-6">
+              <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+                <div>
+                  <p class="text-xs uppercase tracking-[0.22em] text-gold font-medium mb-1">Watch The Story</p>
+                  <h2 class="font-serif text-3xl text-ivory">See How This Piece Is Made</h2>
+                </div>
+                ${product.videoStartSeconds > 0 ? `<p class="text-xs text-warmgray">Cued directly to the scene featuring this piece</p>` : ''}
+              </div>
+              ${renderVideoFacade(workshop.youtubeId, `${workshop.nameEn} — Documentary Excerpt`, `${workshop.craft} · ${workshop.region.replace(' (Placeholder)', '')}`, product.videoStartSeconds)}
+            </div>
+          </section>
+
+          <section class="py-16 border-b border-hairline">
+            <div class="max-w-3xl mx-auto">
+              <p class="text-xs uppercase tracking-[0.22em] text-gold mb-2">Editorial Monograph</p>
+              <h2 class="font-serif text-3xl sm:text-4xl text-ivory mb-10">About This Piece</h2>
+              <div class="divide-y divide-hairline border-y border-hairline">
+                ${[
+                  ['What It Is', product.details.whatItIs],
+                  ['How It Is Made', product.details.howItsMade],
+                  ['Cultural Meaning', product.details.meaning],
+                  ['Use &amp; Care', product.details.useAndCare],
+                  ['Dimensions &amp; Materials', product.details.dimensionsAndMaterials]
+                ].map(([h, t]) => `
+                  <div class="py-6 grid grid-cols-1 sm:grid-cols-12 gap-4">
+                    <h3 class="sm:col-span-4 text-xs uppercase tracking-[0.18em] text-gold font-medium pt-1">${h}</h3>
+                    <p class="sm:col-span-8 text-sm text-ivory/90 leading-relaxed">${t}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <section class="pt-16 space-y-16">
+            <div>
+              <div class="flex items-baseline justify-between mb-8">
+                <h2 class="font-serif text-2xl sm:text-3xl text-ivory">More from ${workshop.nameEn}</h2>
+                <button onclick="navigate('workshop-detail', '${workshop.id}')" class="text-xs uppercase tracking-[0.18em] text-gold hover:text-ivory">Workshop Profile →</button>
+              </div>
+              ${sameWorkshopItems.length > 0 ? `
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">${sameWorkshopItems.map(p => renderProductCard(p)).join('')}</div>
+              ` : `
+                <div class="bg-charcoal/70 border border-hairline rounded-[2px] p-6 text-sm text-warmgray">
+                  In the MVP phase, HONRYU curates one flagship piece per workshop. Additional works from ${workshop.nameEn} will appear here as the collection expands.
+                </div>
+              `}
+            </div>
+            <div>
+              <div class="flex items-baseline justify-between mb-8">
+                <h2 class="font-serif text-2xl sm:text-3xl text-ivory">From Other Century-Old Workshops</h2>
+                <button onclick="navigate('shop')" class="text-xs uppercase tracking-[0.18em] text-gold hover:text-ivory">View All →</button>
+              </div>
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">${otherWorkshopItems.map(p => renderProductCard(p)).join('')}</div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function setGallerySlide(index) {
+      state.activeGallerySlide = index;
+      render();
+    }
+
+    function renderWorkshopsIndexPage() {
+      const workshops = getVisibleWorkshops();
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-24">
+          <div class="max-w-3xl mb-14">
+            <p class="text-xs uppercase tracking-[0.24em] text-gold font-medium mb-2">Living Heritage</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-ivory mb-4">Workshops of HONRYU</h1>
+            <p class="text-sm sm:text-base text-warmgray leading-relaxed">
+              Every workshop featured here has sustained its craft for over a century. We travel to each region with our camera to record their tools, raw materials, and philosophy before bringing their flagship works to you.
+            </p>
+          </div>
+          <div class="space-y-12">
+            ${workshops.map(w => `
+              <article onclick="navigate('workshop-detail', '${w.id}')" class="bg-charcoal border border-hairline hover:border-gold/50 rounded-[2px] overflow-hidden grid grid-cols-1 lg:grid-cols-12 cursor-pointer group transition-all duration-500 corner-frame">
+                <div class="lg:col-span-6 aspect-[16/10] lg:aspect-auto overflow-hidden relative bg-black">
+                  <img src="${w.heroImage}" alt="${w.nameEn}" class="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all duration-700" />
+                  <div class="absolute inset-0 bg-gradient-to-r from-transparent to-charcoal/40 hidden lg:block"></div>
+                  ${w.isPlaceholder ? `<span class="absolute top-4 left-4 bg-obsidian/90 border border-hairline text-warmgray text-[10px] uppercase tracking-widest px-3 py-1 rounded-[2px]">MVP Draft Workshop</span>` : ''}
+                </div>
+                <div class="lg:col-span-6 p-8 sm:p-10 flex flex-col justify-between space-y-6">
+                  <div>
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-warmgray mb-2">
+                      <span>${w.region.replace(' (Placeholder)', '')}</span>
+                      <span class="text-gold">${w.founded.replace(' [Draft]', '')}</span>
+                    </div>
+                    <h2 class="font-serif text-3xl sm:text-4xl text-ivory group-hover:text-gold transition-colors">${w.nameEn}</h2>
+                    <p class="font-jp text-sm text-warmgray mt-1">${w.nameJp} · ${w.craft}</p>
+                    <blockquote class="font-serif italic text-xl sm:text-2xl text-ivory/90 mt-6 leading-relaxed">${w.quote}</blockquote>
+                  </div>
+                  <div class="pt-4 border-t border-hairline flex items-center justify-between text-xs uppercase tracking-[0.18em] text-gold">
+                    <span>Read 4-Pillar Story &amp; Watch Film</span>
+                    <span class="group-hover:translate-x-1.5 transition-transform">→</span>
+                  </div>
+                </div>
+              </article>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderWorkshopDetailPage() {
+      const workshop = getWorkshop(state.selectedWorkshopId) || workshopsData[0];
+      const workshopProducts = getVisibleProducts().filter(p => p.workshopId === workshop.id);
+      const pillars = [
+        ['01 · History', '歴史', 'Roots &amp; Lineage', workshop.story.history],
+        ['02 · Philosophy', '職人の思い', 'The Artisan’s Conviction', workshop.story.philosophy],
+        ['03 · Meaning', '伝統の意味', 'Why This Craft Matters', workshop.story.meaning],
+        ['04 · Evolution', '変わってきたこと', 'Living Adaptation', workshop.story.evolution]
+      ];
+
+      return `
+        <div class="pb-24">
+          <section class="relative h-[54vh] min-h-[380px] max-h-[580px] w-full bg-black overflow-hidden border-b border-hairline">
+            <img src="${workshop.heroImage}" alt="${workshop.nameEn}" class="w-full h-full object-cover opacity-65" />
+            <div class="absolute inset-0 bg-gradient-to-t from-obsidian via-obsidian/45 to-transparent"></div>
+            <div class="absolute inset-0 max-w-7xl mx-auto px-4 sm:px-8 pb-14 flex flex-col justify-end text-ivory">
+              <div class="flex flex-wrap items-center gap-3 text-xs uppercase tracking-[0.22em] text-gold mb-3">
+                <span>${workshop.region.replace(' (Placeholder)', '')}</span><span>•</span>
+                <span>${workshop.founded.replace(' [Draft]', '')}</span>
+                ${workshop.isPlaceholder ? `<span class="bg-bengara px-2.5 py-0.5 rounded-[2px] text-ivory">MVP Placeholder</span>` : ''}
+              </div>
+              <h1 class="font-serif text-4xl sm:text-6xl leading-none">${workshop.nameEn}</h1>
+              <p class="font-jp text-lg text-ivory/80 mt-2.5 tracking-widest">${workshop.nameJp} — ${workshop.craft}</p>
+            </div>
+          </section>
+
+          <div class="max-w-5xl mx-auto px-4 sm:px-8">
+            <section class="py-16 border-b border-hairline text-center">
+              <p class="text-xs uppercase tracking-[0.24em] text-gold mb-4">Voice from the Workshop</p>
+              <blockquote class="font-serif italic text-2xl sm:text-4xl text-ivory leading-relaxed max-w-3xl mx-auto">${workshop.quote}</blockquote>
+            </section>
+
+            <section class="py-16 border-b border-hairline">
+              <div class="mb-6">
+                <p class="text-xs uppercase tracking-[0.22em] text-gold mb-1">Field Documentary</p>
+                <h2 class="font-serif text-3xl text-ivory">Inside ${workshop.nameEn}</h2>
+              </div>
+              ${renderVideoFacade(workshop.youtubeId, `${workshop.nameEn} (${workshop.nameJp})`, `${workshop.region.replace(' (Placeholder)', '')} · ${workshop.founded.replace(' [Draft]', '')}`, 0)}
+            </section>
+
+            <section class="py-16 border-b border-hairline">
+              <div class="mb-12">
+                <p class="text-xs uppercase tracking-[0.22em] text-gold mb-2">Chronicle</p>
+                <h2 class="font-serif text-3xl sm:text-4xl text-ivory">Four Pillars of Their Craft</h2>
+              </div>
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                ${pillars.map(([label, jp, title, text]) => `
+                  <div class="bg-charcoal border border-hairline p-8 rounded-[2px] space-y-3 corner-frame">
+                    <div class="flex items-baseline justify-between">
+                      <span class="text-xs uppercase tracking-[0.2em] text-gold font-medium">${label}</span>
+                      <span class="font-jp text-xs text-warmgray">${jp}</span>
+                    </div>
+                    <h3 class="font-serif text-2xl text-ivory">${title}</h3>
+                    <p class="text-sm text-warmgray leading-relaxed">${text}</p>
+                  </div>
+                `).join('')}
+              </div>
+            </section>
+
+            <section class="pt-16">
+              <h2 class="font-serif text-3xl text-ivory mb-8">Works by ${workshop.nameEn}</h2>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-8 max-w-2xl">
+                ${workshopProducts.map(p => renderProductCard(p)).join('')}
+              </div>
+            </section>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderShopPage() {
+      const workshops = getVisibleWorkshops();
+      let products = getVisibleProducts();
+      if (state.shopFilterWorkshop !== 'all') {
+        products = products.filter(p => p.workshopId === state.shopFilterWorkshop);
+      }
+      return `
+        <div class="max-w-7xl mx-auto px-4 sm:px-8 pt-12 pb-24">
+          <div class="max-w-2xl mb-10">
+            <p class="text-xs uppercase tracking-[0.24em] text-gold font-medium mb-2">Curated Flagship Collection</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-ivory mb-3">Shop All Pieces</h1>
+            <p class="text-sm text-warmgray">Each piece is stocked by us in Japan and shipped directly to your door with international courier tracking and all import duties pre-paid.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-2.5 pb-8 mb-10 border-b border-hairline">
+            <button onclick="setShopFilter('all')" class="px-4 py-2 rounded-[2px] text-xs uppercase tracking-wider transition-colors ${state.shopFilterWorkshop === 'all' ? 'bg-gold text-obsidian font-medium' : 'bg-charcoal border border-hairline text-warmgray hover:text-ivory'}">
+              All Workshops (${getVisibleProducts().length})
+            </button>
+            ${workshops.map(w => `
+              <button onclick="setShopFilter('${w.id}')" class="px-4 py-2 rounded-[2px] text-xs uppercase tracking-wider transition-colors ${state.shopFilterWorkshop === w.id ? 'bg-gold text-obsidian font-medium' : 'bg-charcoal border border-hairline text-warmgray hover:text-ivory'}">
+                ${w.nameEn}${w.isPlaceholder ? ' [Draft]' : ''}
+              </button>
+            `).join('')}
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-8 gap-y-10">
+            ${products.map(p => renderProductCard(p)).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function setShopFilter(workshopId) {
+      state.shopFilterWorkshop = workshopId;
+      render();
+    }
+
+    function renderAboutPage() {
+      return `
+        <div class="max-w-4xl mx-auto px-4 sm:px-8 pt-12 pb-24 space-y-16">
+          <section class="space-y-6">
+            <p class="text-xs uppercase tracking-[0.24em] text-gold font-medium">About HONRYU · 本流</p>
+            <h1 class="font-serif text-4xl sm:text-5xl text-ivory leading-tight">Tracing the Mainstream of Japanese Craftsmanship from Aizu to the World.</h1>
+            <p class="font-jp text-sm text-warmgray tracking-widest">本流（HONRYU）— 時代の流行に流されない、本質的な手仕事の源流。</p>
+          </section>
+
+          <div class="aspect-[16/9] rounded-[2px] overflow-hidden border border-hairline bg-black corner-frame">
+            <img src="${IMG.yamadaNoren}" alt="Yamada Cotton Weaving noren in Aizuwakamatsu" class="w-full h-full object-cover opacity-85" />
+          </div>
+
+          <section class="space-y-6 text-base text-ivory/85 leading-relaxed">
+            <h2 class="font-serif text-3xl text-ivory">Why We Started Traveling with a Camera</h2>
+            <p>Born in Aizu, Fukushima—a mountain basin renowned for centuries of resilient lacquerware, woven cotton, and folk crafts—I grew up surrounded by workshops that had quietly operated for four or five generations.</p>
+            <p>Yet when speaking with artisans, I repeatedly heard the same concern: domestic demand was shrinking, and few people abroad ever had the chance to see the real human labor behind these objects. Meanwhile, overseas collectors interested in Japanese culture often faced opaque pricing, surprise customs fees, and mass-produced imitations.</p>
+            <p><strong class="text-gold font-medium">HONRYU (本流, meaning “the main current”)</strong> was created to bridge that gap directly. Rather than acting as a faceless marketplace, I travel to each workshop personally, film the artisans at work for our English YouTube channel, and curate their signature pieces with transparent, duty-inclusive delivery straight from Japan.</p>
+          </section>
+
+          <section class="bg-charcoal border border-hairline rounded-[2px] p-8 sm:p-10 grid grid-cols-1 sm:grid-cols-3 gap-6 corner-frame">
+            <div><p class="text-xs uppercase tracking-[0.2em] text-gold mb-1">Origin</p><p class="font-serif text-xl text-ivory">Aizuwakamatsu, Japan</p></div>
+            <div><p class="text-xs uppercase tracking-[0.2em] text-gold mb-1">Criteria</p><p class="font-serif text-xl text-ivory">100+ Years of Heritage</p></div>
+            <div><p class="text-xs uppercase tracking-[0.2em] text-gold mb-1">Fulfillment</p><p class="font-serif text-xl text-ivory">Direct &amp; Duty-Paid (DDP)</p></div>
+          </section>
+        </div>
+      `;
+    }
+
+    function renderPolicyPage(type) {
+      if (type === 'policy-returns') {
+        return `
+          <div class="max-w-3xl mx-auto px-4 sm:px-8 pt-12 pb-24 space-y-8">
+            <div>
+              <p class="text-xs uppercase tracking-[0.22em] text-gold mb-2">Client Care</p>
+              <h1 class="font-serif text-4xl text-ivory">Shipping &amp; International Return Policy</h1>
+              <p class="text-sm text-warmgray mt-2">Clear, transparent terms for collectors in the United States and North America.</p>
+            </div>
+            <div class="bg-charcoal border border-hairline rounded-[2px] p-6 sm:p-8 space-y-6 text-sm leading-relaxed corner-frame">
+              <div>
+                <h2 class="font-serif text-2xl text-ivory mb-2">International Delivery (Duties Included)</h2>
+                <p class="text-warmgray">All orders are dispatched directly from our facility in Japan via tracked international courier (DHL Express / FedEx International Priority / EMS). Estimated transit time to North America is <strong class="text-ivory">7–12 business days</strong>. All U.S. customs duties and import taxes are pre-paid by HONRYU (Delivered Duty Paid).</p>
+              </div>
+              <hr class="border-hairline" />
+              <div>
+                <h2 class="font-serif text-2xl text-ivory mb-4">5-Point Return Guarantee</h2>
+                <ul class="space-y-4 text-warmgray">
+                  <li><strong class="text-gold">1. Eligible Items:</strong> Unused items in original condition with all workshop tags, certificates, and paulownia/gift packaging intact. Custom-commissioned pieces are final sale.</li>
+                  <li><strong class="text-gold">2. Return Window:</strong> Requests must be initiated within <strong class="text-ivory">14 calendar days</strong> of confirmed carrier delivery.</li>
+                  <li><strong class="text-gold">3. Return Destination:</strong> Approved returns are shipped back to our fulfillment studio in Fukushima, Japan (exact return address and commercial invoice instructions are provided upon approval).</li>
+                  <li><strong class="text-gold">4. Return Shipping Responsibility:</strong> If an item arrives damaged in transit or defective, HONRYU covers 100% of return courier costs. For preference-based returns, the buyer covers tracked return shipping to Japan.</li>
+                  <li><strong class="text-gold">5. Customs Duty &amp; Tax Refund Policy:</strong> Because international import duties are remitted directly to customs authorities upon entry, original import duty portions cannot be refunded on preference-based returns; the full product value is refunded upon inspection.</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        `;
+      }
+      return `
+        <div class="max-w-3xl mx-auto px-4 sm:px-8 pt-12 pb-24 space-y-6">
+          <p class="text-xs uppercase tracking-[0.22em] text-gold">Legal</p>
+          <h1 class="font-serif text-4xl text-ivory">${type === 'policy-privacy' ? 'Privacy Policy' : 'Terms of Service'}</h1>
+          <div class="bg-charcoal border border-hairline rounded-[2px] p-8 text-sm text-warmgray space-y-4 leading-relaxed">
+            <p>HONRYU respects your privacy and uses privacy-enhanced embeds (youtube-nocookie.com) so third-party tracking cookies are not loaded unless you actively choose to play a documentary film.</p>
+            <p>Customer shipping addresses and email details are used strictly for order fulfillment, international customs clearance, and—if opted in—notifications when new workshop films are published.</p>
+          </div>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // 8. CART
+    // =========================================================================
+    function addToCart(productId) {
+      const product = getProduct(productId);
+      if (!product) return;
+      const existing = state.cart.find(item => item.productId === productId && item.giftWrap === state.giftWrapSelected);
+      if (existing) existing.qty += 1;
+      else state.cart.push({ productId, qty: 1, giftWrap: state.giftWrapSelected });
+      updateCartUI();
+      toggleCart(true);
+    }
+
+    function updateCartQty(index, delta) {
+      state.cart[index].qty += delta;
+      if (state.cart[index].qty <= 0) state.cart.splice(index, 1);
+      updateCartUI();
+    }
+
+    function updateCartUI() {
+      const totalItems = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      document.getElementById('cart-count').textContent = totalItems;
+      const container = document.getElementById('cart-items-container');
+      const subtotalEl = document.getElementById('cart-subtotal');
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-4">
+            <p class="font-serif text-2xl text-ivory">Your bag is empty</p>
+            <p class="text-xs text-warmgray max-w-xs">Explore flagship pieces handcrafted in century-old Japanese workshops.</p>
+            <button onclick="toggleCart(false); navigate('shop');" class="px-5 py-2.5 border border-gold/60 text-gold text-xs uppercase tracking-[0.18em] rounded-[2px] hover:bg-gold hover:text-obsidian transition-colors">Explore Collection</button>
+          </div>
+        `;
+        subtotalEl.textContent = '$0';
+        return;
+      }
+
+      let subtotal = 0;
+      container.innerHTML = state.cart.map((item, idx) => {
+        const p = getProduct(item.productId);
+        const w = getWorkshop(p.workshopId);
+        subtotal += p.price * item.qty;
+        return `
+          <div class="flex gap-4 pb-6 border-b border-hairline">
+            <img src="${p.images.inUse}" alt="${p.title}" class="w-20 h-24 object-cover rounded-[2px] border border-hairline bg-black shrink-0" />
+            <div class="flex-grow">
+              <p class="text-[11px] uppercase tracking-wider text-gold">${w.nameEn}</p>
+              <h4 class="font-serif text-lg text-ivory leading-snug">${p.title}</h4>
+              ${item.giftWrap ? `<p class="text-[11px] text-warmgray mt-0.5">+ Complimentary Washi Gift Wrap</p>` : ''}
+              <div class="flex items-center justify-between mt-3">
+                <div class="inline-flex items-center border border-hairline rounded-[2px] bg-obsidian">
+                  <button onclick="updateCartQty(${idx}, -1)" class="px-2.5 py-1 text-xs text-warmgray hover:text-ivory">−</button>
+                  <span class="px-2.5 py-1 text-xs text-ivory">${item.qty}</span>
+                  <button onclick="updateCartQty(${idx}, 1)" class="px-2.5 py-1 text-xs text-warmgray hover:text-ivory">+</button>
+                </div>
+                <span class="text-sm font-medium text-ivory">$${p.price * item.qty}</span>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+      subtotalEl.textContent = `$${subtotal} USD`;
+    }
+
+    function toggleCart(open) {
+      const overlay = document.getElementById('cart-overlay');
+      const drawer = document.getElementById('cart-drawer');
+      if (open) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => drawer.classList.remove('translate-x-full'));
+      } else {
+        drawer.classList.add('translate-x-full');
+        setTimeout(() => overlay.classList.add('hidden'), 280);
+      }
+    }
+
+    function simulateCheckout() {
+      if (state.cart.length === 0) {
+        showToast('Add a workshop piece to your bag first.');
+        return;
+      }
+      toggleCart(false);
+      showToast('Shopify Checkout preview triggered — Duties & Shipping pre-applied.');
+    }
+
+    function handleNewsletterSubmit(e) {
+      e.preventDefault();
+      e.target.reset();
+      showToast('Thank you — You will be notified when our next workshop film releases.');
+    }
+
+    // =========================================================================
+    // 9. RENDER
+    // =========================================================================
+    function render() {
+      const root = document.getElementById('app-root');
+      switch (state.view) {
+        case 'home': root.innerHTML = renderHomePage(); break;
+        case 'product': root.innerHTML = renderProductDetailPage(); break;
+        case 'workshops': root.innerHTML = renderWorkshopsIndexPage(); break;
+        case 'workshop-detail': root.innerHTML = renderWorkshopDetailPage(); break;
+        case 'shop': root.innerHTML = renderShopPage(); break;
+        case 'about': root.innerHTML = renderAboutPage(); break;
+        case 'policy-returns':
+        case 'policy-privacy':
+        case 'policy-terms': root.innerHTML = renderPolicyPage(state.view); break;
+        default: root.innerHTML = renderHomePage();
+      }
+    }
+
+    window.onload = function () {
+      updateCartUI();
+      updateHeaderNavHighlight();
+      render();
+    };
+  </script>
+</body>
+</html>
